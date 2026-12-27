@@ -1,0 +1,89 @@
+---
+import MaterialLayout from '../../layouts/MaterialLayout.astro';
+import FlipCard from '../../components/education/FlipCard.astro';
+---
+
+<MaterialLayout
+  slug="pengertian"
+  title="Pengertian Labioshisis"
+  description="Mengenal apa itu labioshisis secara sederhana, ramah, dan bebas stigma bagi kader Posyandu dan masyarakat."
+>
+  <!-- Editorial Split: Definisi Utama -->
+  <section class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
+    <div class="md:col-span-4 space-y-2">
+      <span class="text-xs font-semibold uppercase tracking-widest text-warm-gray">Konsep Dasar</span>
+      <h2 class="font-display font-bold text-2xl text-charcoal leading-snug">
+        Apa yang Dimaksud dengan Labioshisis?
+      </h2>
+    </div>
+    <div class="md:col-span-8 space-y-4 text-charcoal/85 leading-relaxed">
+      <p>
+        <strong>Labioshisis</strong> (sering dikenal masyarakat sebagai celah bibir) adalah kondisi bawaan lahir berupa adanya celah atau belahan pada bibir bagian atas. Kondisi ini terjadi ketika jaringan pembentuk bibir tidak menyatu secara sempurna pada masa awal perkembangan janin di dalam kandungan.
+      </p>
+      <p>
+        Penting untuk dipahami bahwa labioshisis bukanlah akibat kesalahan ibu, kutukan, atau hal mistis. Kondisi ini merupakan variasi perkembangan medis yang dapat ditangani dan didampingi oleh tenaga kesehatan.
+      </p>
+    </div>
+  </section>
+
+  <!-- Flip Cards (Pusat Interaksi Materi) -->
+  <section class="rounded-2xl bg-creme-lighter border border-creme-dark/40 p-6 sm:p-8 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-widest text-warm-gray">Kartu Edukasi Interaktif</span>
+        <h2 class="font-display font-bold text-2xl text-charcoal mt-1">Pahami Poin Penting Lewat Flip Card</h2>
+      </div>
+      <p class="text-xs font-medium text-warm-gray">Ketuk atau klik setiap kartu untuk membalik</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <FlipCard
+        frontTag="01 • Definisi"
+        frontTitle="Apa itu labioshisis secara sederhana?"
+        backText="Labioshisis adalah kondisi bawaan lahir berupa celah pada bibir bagian atas karena jaringan bibir tidak menyatu sempurna saat janin berkembang."
+        backHighlight="Kondisi ini terjadi pada masa awal kehamilan."
+      />
+      <FlipCard
+        frontTag="02 • Perbedaan"
+        frontTitle="Apakah labioshisis hanya terjadi pada bibir?"
+        backText="Labioshisis merujuk pada celah di bibir atas. Jika celah juga terjadi pada langit-langit mulut, kondisi tersebut disebut palatoshisis atau labiopalatoshisis."
+        backHighlight="Keduanya dapat ditangani melalui evaluasi tenaga kesehatan."
+      />
+      <FlipCard
+        frontTag="03 • Pelurusan Mitos"
+        frontTitle="Apakah kondisi ini akibat kesalahan ibu?"
+        backText="Tidak. Labioshisis bukan disebabkan oleh kutukan, mitos, atau kesalahan orang tua, melainkan kombinasi berbagai faktor medis dan lingkungan."
+        backHighlight="Hindari menyalahkan ibu atau keluarga."
+      />
+      <FlipCard
+        frontTag="04 • Sikap Kader"
+        frontTitle="Bagaimana cara kader menyebut kondisi ini?"
+        backText="Gunakan istilah yang sopan, netral, dan tidak menyalahkan, seperti 'celah bibir' atau 'labioshisis', serta berikan dukungan emosional kepada keluarga."
+        backHighlight="Komunikasi empatik membantu ketenangan orang tua."
+      />
+    </div>
+  </section>
+
+  <!-- Kader Tip Callout -->
+  <section class="rounded-2xl bg-charcoal text-warm-white p-6 sm:p-8 flex flex-col sm:flex-row items-start gap-5">
+    <div class="w-10 h-10 rounded-xl bg-creme text-charcoal flex items-center justify-center shrink-0 font-display font-bold">
+      Tip
+    </div>
+    <div class="space-y-1.5">
+      <h3 class="font-display font-bold text-lg text-creme">Catatan untuk Kader Posyandu</h3>
+      <p class="text-sm text-warm-white/85 leading-relaxed">
+        Saat menjelaskan pengertian labioshisis kepada masyarakat, selalu tekankan bahwa kondisi ini bukan kesalahan ibu atau keluarga, sehingga ibu merasa aman untuk bertanya dan memeriksakan kehamilan secara rutin.
+      </p>
+    </div>
+  </section>
+
+  <!-- Ringkasan -->
+  <section class="rounded-2xl bg-warm-beige border border-warm-border p-6 space-y-3">
+    <h2 class="font-display font-bold text-xl text-charcoal">Ringkasan Materi</h2>
+    <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base">
+      <li>Labioshisis adalah kondisi bawaan lahir berupa celah pada bibir atas.</li>
+      <li>Terjadi pada masa awal pembentukan wajah janin di dalam kandungan.</li>
+      <li>Bukan disebabkan oleh kesalahan ibu atau mitos tertentu.</li>
+    </ul>
+  </section>
+</MaterialLayout>

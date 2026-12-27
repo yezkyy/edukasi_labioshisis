@@ -1,0 +1,83 @@
+---
+import MaterialLayout from '../../layouts/MaterialLayout.astro';
+import InteractiveInfographic from '../../components/infographic/InteractiveInfographic.astro';
+import FlipCard from '../../components/education/FlipCard.astro';
+import type { InfographicItem } from '../../components/infographic/InteractiveInfographic.astro';
+
+const processItems: InfographicItem[] = [
+  {
+    id: 'tahap-1',
+    shortTag: 'Tahap Awal',
+    label: 'Pembentukan Struktur Wajah',
+    title: 'Pertumbuhan Jaringan Wajah Janin',
+    description: 'Pada minggu ke-4 sampai ke-8 masa kehamilan, tonjolan dari maksila dan tonjolan nasal mulai tumbuh ke arah tengah untuk membentuk bibir atas dan sayap hidung.',
+    keyPoint: 'Masa awal kehamilan merupakan periode penting dalam pembentukan organ dan struktur wajah janin.',
+  },
+  {
+    id: 'tahap-2',
+    shortTag: 'Tahap Penyatuan',
+    label: 'Proses Penyatuan Bibir',
+    title: 'Jaringan Bibir Atas Menyatu',
+    description: 'Secara normal, jaringan bibir bagian kanan, kiri, dan tengah akan bertemu serta menyatu membentuk bibir atas yang utuh.',
+    keyPoint: 'Penyatuan jaringan ini berlangsung secara bertahap pada trimester pertama kehamilan.',
+  },
+  {
+    id: 'tahap-3',
+    shortTag: 'Kondisi Labioshisis',
+    label: 'Penyatuan Tidak Sempurna',
+    title: 'Terbentuknya Celah Bibir',
+    description: 'Apabila jaringan tersebut tidak menyatu sepenuhnya, maka terbentuk celah pada satu sisi atau kedua sisi bibir atas saat bayi lahir.',
+    keyPoint: 'Celah dapat bervariasi ukurannya dan memerlukan evaluasi tenaga kesehatan setelah bayi lahir.',
+  },
+];
+---
+
+<MaterialLayout
+  slug="proses-terjadinya"
+  title="Ilustrasi dan Proses Terjadinya"
+  description="Memahami bagaimana bibir terbentuk pada masa awal kehamilan melalui infografis interaktif."
+>
+  <section class="space-y-4">
+    <h2 class="font-display font-bold text-2xl text-charcoal">Bagaimana Proses Terjadinya Labioshisis?</h2>
+    <p>
+      Pembentukan wajah dan bibir janin terjadi sangat awal dalam masa kehamilan, yaitu pada trimester pertama. Pada masa ini, jaringan pembentuk bibir tumbuh dari kedua sisi menuju bagian tengah.
+    </p>
+  </section>
+
+  <InteractiveInfographic
+    title="Tahapan Pembentukan Bibir Janin"
+    subtitle="Pilih setiap tahapan di bawah ini untuk memahami bagaimana celah bibir dapat terbentuk."
+    items={processItems}
+  />
+
+  <!-- Flip Cards -->
+  <section class="space-y-4">
+    <div>
+      <span class="text-xs font-semibold uppercase tracking-widest text-warm-gray">Kartu Edukasi Interaktif</span>
+      <h2 class="font-display font-bold text-2xl text-charcoal mt-1">Poin Penting Proses Terjadinya</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <FlipCard
+        frontTag="Waktu Pembentukan"
+        frontTitle="Kapan bibir janin mulai terbentuk?"
+        backText="Pembentukan wajah dan penyatuan jaringan bibir atas terjadi sangat awal, yaitu pada trimester pertama kehamilan."
+        backHighlight="Menjaga kesehatan sejak awal kehamilan sangat penting."
+      />
+      <FlipCard
+        frontTag="Proses Medis"
+        frontTitle="Mengapa celah bibir bisa terjadi?"
+        backText="Celah terbentuk apabila jaringan bibir bagian kanan, kiri, dan tengah tidak bertemu dan menyatu secara sempurna selama masa perkembangan."
+        backHighlight="Kondisi ini dapat terjadi pada satu sisi maupun kedua sisi bibir."
+      />
+    </div>
+  </section>
+
+  <section class="rounded-2xl bg-warm-beige border border-warm-border p-6 space-y-3">
+    <h2 class="font-display font-bold text-xl text-charcoal">Ringkasan Materi</h2>
+    <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base">
+      <li>Pembentukan bibir terjadi pada trimester pertama kehamilan.</li>
+      <li>Labioshisis terjadi ketika jaringan bibir atas tidak menyatu secara sempurna.</li>
+      <li>Memahami proses ini membantu kader menjelaskan kepada masyarakat bahwa kondisi ini terjadi secara medis pada masa awal kehamilan.</li>
+    </ul>
+  </section>
+</MaterialLayout>

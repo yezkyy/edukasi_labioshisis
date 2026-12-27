@@ -1,0 +1,18 @@
+---
+interface Props {
+  note?: string;
+}
+
+const {
+  note = 'Struktur materi edukasi ini disiapkan sesuai PRD dan menunggu validasi naskah final dari client/peneliti serta tenaga kesehatan.',
+} = Astro.props;
+---
+
+<div class="rounded-xl bg-creme-lighter border border-creme-dark/40 px-4 py-3 flex items-start gap-3 text-xs sm:text-sm text-charcoal/85">
+  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-charcoal shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+  </svg>
+  <p class="leading-relaxed">
+    <span class="font-semibold text-charcoal">Catatan Konten:</span> {note}
+  </p>
+</div>

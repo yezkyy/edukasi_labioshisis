@@ -1,0 +1,86 @@
+---
+interface Props {
+  frontTitle: string;
+  frontTag?: string;
+  backText: string;
+  backHighlight?: string;
+}
+
+const {
+  frontTitle,
+  frontTag = 'Kartu Edukasi',
+  backText,
+  backHighlight,
+} = Astro.props;
+---
+
+<button
+  type="button"
+  data-flip-card
+  aria-pressed="false"
+  class="group w-full h-64 sm:h-72 perspective-1000 text-left focus-visible:outline-charcoal"
+>
+  <div class="flip-inner relative w-full h-full transition-transform duration-500 transform-style-3d">
+    <!-- Front -->
+    <div class="absolute inset-0 backface-hidden rounded-2xl bg-warm-white border border-warm-border p-6 shadow-soft flex flex-col justify-between group-hover:border-charcoal/30 transition-colors">
+      <div class="flex items-center justify-between">
+        <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-creme text-charcoal text-xs font-semibold">
+          {frontTag}
+        </span>
+        <span class="w-8 h-8 rounded-lg bg-creme-lighter flex items-center justify-center text-charcoal" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+          </svg>
+        </span>
+      </div>
+
+      <h3 class="font-display font-bold text-lg sm:text-xl text-charcoal leading-snug">
+        {frontTitle}
+      </h3>
+
+      <p class="text-xs font-medium text-warm-gray flex items-center gap-1.5">
+        <span>Ketuk untuk membalik kartu</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+        </svg>
+      </p>
+    </div>
+
+    <!-- Back -->
+    <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl bg-charcoal text-warm-white p-6 shadow-card flex flex-col justify-between">
+      <div class="space-y-3 overflow-y-auto">
+        <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-creme">
+          Penjelasan
+        </span>
+        <p class="text-sm text-warm-white/90 leading-relaxed">
+          {backText}
+        </p>
+        {backHighlight && (
+          <p class="text-xs text-creme bg-charcoal-dark/70 rounded-lg p-2.5 border border-creme/20">
+            {backHighlight}
+          </p>
+        )}
+      </div>
+
+      <p class="text-xs font-medium text-creme/80 pt-2">
+        Ketuk lagi untuk kembali
+      </p>
+    </div>
+  </div>
+</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-flip-card]').forEach((card) => {
+    if (card.dataset.bound === 'true') return;
+    card.dataset.bound = 'true';
+
+    card.addEventListener('click', () => {
+      const inner = card.querySelector('.flip-inner');
+      const isFlipped = card.getAttribute('aria-pressed') === 'true';
+      card.setAttribute('aria-pressed', String(!isFlipped));
+      if (inner) {
+        inner.classList.toggle('rotate-y-180', !isFlipped);
+      }
+    });
+  });
+</script>

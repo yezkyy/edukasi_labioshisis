@@ -1,0 +1,132 @@
+---
+export interface InfographicItem {
+  id: string;
+  label: string;
+  shortTag: string;
+  title: string;
+  description: string;
+  keyPoint: string;
+}
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  items: InfographicItem[];
+}
+
+const {
+  title = 'Infografis Interaktif',
+  subtitle = 'Pilih atau ketuk salah satu poin di bawah ini untuk melihat penjelasan lengkapnya.',
+  items,
+} = Astro.props;
+---
+
+<section class="rounded-3xl bg-creme-lighter border border-creme-dark/40 p-6 sm:p-8" data-infographic>
+  <div class="mb-6">
+    <h2 class="font-display font-bold text-xl sm:text-2xl text-charcoal">{title}</h2>
+    <p class="text-sm text-charcoal/75 mt-1">{subtitle}</p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- Selector Buttons -->
+    <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3" role="tablist" aria-label={title}>
+      {items.map((item, idx) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          data-infographic-tab={item.id}
+          class:list={[
+            'infographic-tab w-full text-left p-4 rounded-2xl border transition-all duration-150 flex items-center justify-between gap-3',
+            idx === 0
+              ? 'bg-charcoal text-creme border-charcoal shadow-soft'
+              : 'bg-warm-white text-charcoal border-warm-border hover:border-charcoal/40 hover:bg-creme-light/50',
+          ]}
+        >
+          <div>
+            <span class:list={[
+              'block text-[11px] font-semibold uppercase tracking-wider mb-0.5',
+              idx === 0 ? 'text-creme/80' : 'text-warm-gray',
+            ]}>
+              {item.shortTag}
+            </span>
+            <span class="font-display font-bold text-sm sm:text-base block">
+              {item.label}
+            </span>
+          </div>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6"/>
+          </svg>
+        </button>
+      ))}
+    </div>
+
+    <!-- Detail Panel -->
+    <div class="lg:col-span-7">
+      {items.map((item, idx) => (
+        <div
+          role="tabpanel"
+          data-infographic-panel={item.id}
+          class:list={[
+            'infographic-panel rounded-2xl bg-warm-white border border-warm-border p-6 sm:p-7 shadow-soft space-y-4',
+            idx === 0 ? 'block' : 'hidden',
+          ]}
+        >
+          <div class="inline-flex items-center px-3 py-1 rounded-full bg-creme text-charcoal text-xs font-bold">
+            {item.shortTag}
+          </div>
+          <h3 class="font-display font-bold text-xl text-charcoal">{item.title}</h3>
+          <p class="text-sm sm:text-base text-charcoal/85 leading-relaxed">
+            {item.description}
+          </p>
+          <div class="rounded-xl bg-warm-beige p-4 border-l-4 border-charcoal">
+            <p class="text-xs sm:text-sm font-medium text-charcoal">
+              <span class="font-bold">Poin Penting:</span> {item.keyPoint}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('[data-infographic]').forEach((container) => {
+    const tabs = container.querySelectorAll<HTMLButtonElement>('[data-infographic-tab]');
+    const panels = container.querySelectorAll<HTMLElement>('[data-infographic-panel]');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.getAttribute('data-infographic-tab');
+
+        tabs.forEach((t) => {
+          const isSelected = t.getAttribute('data-infographic-tab') === targetId;
+          t.setAttribute('aria-selected', String(isSelected));
+          if (isSelected) {
+            t.classList.remove('bg-warm-white', 'text-charcoal', 'border-warm-border', 'hover:border-charcoal/40', 'hover:bg-creme-light/50');
+            t.classList.add('bg-charcoal', 'text-creme', 'border-charcoal', 'shadow-soft');
+            const tag = t.querySelector('span');
+            if (tag) {
+              tag.classList.remove('text-warm-gray');
+              tag.classList.add('text-creme/80');
+            }
+          } else {
+            t.classList.remove('bg-charcoal', 'text-creme', 'border-charcoal', 'shadow-soft');
+            t.classList.add('bg-warm-white', 'text-charcoal', 'border-warm-border', 'hover:border-charcoal/40', 'hover:bg-creme-light/50');
+            const tag = t.querySelector('span');
+            if (tag) {
+              tag.classList.remove('text-creme/80');
+              tag.classList.add('text-warm-gray');
+            }
+          }
+        });
+
+        panels.forEach((panel) => {
+          const isMatch = panel.getAttribute('data-infographic-panel') === targetId;
+          panel.classList.toggle('hidden', !isMatch);
+          panel.classList.toggle('block', isMatch);
+        });
+      });
+    });
+  });
+</script>

@@ -1,0 +1,61 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-charcoal text-warm-white mt-24 border-t border-charcoal-dark">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-warm-white/15">
+      <!-- Identitas Website -->
+      <div class="md:col-span-5 space-y-4">
+        <div class="flex items-center gap-3">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" class="w-8 h-8 shrink-0" aria-hidden="true">
+            <path d="M18 4a5 5 0 0 0-5 5v4H9a5 5 0 0 0 0 10h4v4a5 5 0 0 0 10 0v-4h4a5 5 0 0 0 0-10h-4V9a5 5 0 0 0-5-5Z" fill="#00B5AD"/>
+            <path d="M18 4v28a5 5 0 0 0 5-5v-4h4a5 5 0 0 0 0-10h-4V9a5 5 0 0 0-5-5Z" fill="#B2D235"/>
+          </svg>
+          <div>
+            <h2 class="font-display font-bold text-lg text-creme tracking-tight">Kenali Labio</h2>
+            <p class="text-xs text-warm-white/70">Kemenkes Poltekkes Bandung • Jurusan Kesehatan Gigi</p>
+          </div>
+        </div>
+        <p class="text-sm text-warm-white/80 leading-relaxed max-w-sm">
+          Media pembelajaran kesehatan berbasis web untuk kader Posyandu Dahlia, Kel. Sadang Serang, Kec. Coblong, Kota Bandung. Disusun oleh <strong>Hasna Syakira Khansa Sari</strong> (2026).
+        </p>
+        <p class="text-xs text-creme/85 leading-relaxed max-w-sm pt-2">
+          Informasi pada website ini bersifat edukatif dan tidak menggantikan pemeriksaan atau konsultasi langsung dengan tenaga kesehatan.
+        </p>
+      </div>
+
+      <!-- Navigasi -->
+      <div class="md:col-span-3 space-y-3">
+        <h3 class="text-xs font-semibold uppercase tracking-widest text-creme/70">Navigasi</h3>
+        <ul class="space-y-2 text-sm text-warm-white/80">
+          <li><a href="/" class="hover:text-creme transition-colors">Beranda</a></li>
+          <li><a href="/pembelajaran/" class="hover:text-creme transition-colors">Materi Pembelajaran</a></li>
+          <li><a href="/pembelajaran/panduan-kader/" class="hover:text-creme transition-colors">Panduan Edukasi Kader</a></li>
+          <li><a href="/kuis/" class="hover:text-creme transition-colors">Kuis Interaktif</a></li>
+          <li><a href="/faq/" class="hover:text-creme transition-colors">FAQ</a></li>
+          <li><a href="/referensi/" class="hover:text-creme transition-colors">Referensi Ilmiah</a></li>
+        </ul>
+      </div>
+
+      <!-- Materi Utama -->
+      <div class="md:col-span-4 space-y-3">
+        <h3 class="text-xs font-semibold uppercase tracking-widest text-creme/70">Topik Pembelajaran</h3>
+        <ul class="space-y-2 text-sm text-warm-white/80">
+          <li><a href="/pembelajaran/pengertian/" class="hover:text-creme transition-colors">01. Pengertian Labioshisis</a></li>
+          <li><a href="/pembelajaran/proses-terjadinya/" class="hover:text-creme transition-colors">02. Ilustrasi &amp; Proses Terjadinya</a></li>
+          <li><a href="/pembelajaran/faktor-risiko/" class="hover:text-creme transition-colors">03. Faktor Risiko Labioshisis</a></li>
+          <li><a href="/pembelajaran/pencegahan/" class="hover:text-creme transition-colors">04. Upaya Pencegahan</a></li>
+          <li><a href="/pembelajaran/sebelum-kehamilan/" class="hover:text-creme transition-colors">05. Kesehatan Sebelum Kehamilan</a></li>
+          <li><a href="/pembelajaran/selama-kehamilan/" class="hover:text-creme transition-colors">06. Kesehatan Selama Kehamilan</a></li>
+          <li><a href="/pembelajaran/sesudah-kehamilan/" class="hover:text-creme transition-colors">07. Kesehatan Sesudah Kehamilan</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-warm-white/60">
+      <p>&copy; {currentYear} Kenali Labio — Posyandu Dahlia Kota Bandung.</p>
+      <p>Media Edukasi Kesehatan Statis &amp; Interaktif</p>
+    </div>
+  </div>
+</footer>

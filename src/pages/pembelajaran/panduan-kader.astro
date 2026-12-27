@@ -1,0 +1,122 @@
+---
+import MaterialLayout from '../../layouts/MaterialLayout.astro';
+import VideoPlayer from '../../components/education/VideoPlayer.astro';
+import FlipCard from '../../components/education/FlipCard.astro';
+---
+
+<MaterialLayout
+  slug="panduan-kader"
+  title="Panduan Edukasi Kader"
+  description="Panduan komunikasi empatik, contoh percakapan kader dengan masyarakat, dan video simulasi untuk kader Posyandu."
+>
+  <!-- 1. Tujuan Komunikasi Edukasi -->
+  <section class="space-y-3">
+    <h2 class="font-display font-bold text-2xl text-charcoal">1. Tujuan Komunikasi Edukasi</h2>
+    <p>
+      Kader Posyandu tidak hanya memahami materi kesehatan, tetapi juga menjadi jembatan informasi bagi masyarakat. Komunikasi yang baik bertujuan membantu ibu hamil dan keluarga memahami langkah pencegahan dengan tenang, jelas, dan tanpa rasa takut atau disalahkan.
+    </p>
+  </section>
+
+  <!-- 2. Persiapan Sebelum Melakukan Edukasi -->
+  <section class="space-y-3">
+    <h2 class="font-display font-bold text-2xl text-charcoal">2. Persiapan Sebelum Melakukan Edukasi</h2>
+    <ul class="list-disc pl-5 space-y-2 text-charcoal/85">
+      <li>Pahami terlebih dahulu poin-poin utama materi (pengertian, faktor risiko, dan pencegahan).</li>
+      <li>Siapkan media bantu seperti website edukasi ini di ponsel/tablet agar mudah ditunjukkan.</li>
+      <li>Pilih suasana yang nyaman dan tidak terburu-buru saat berbicara dengan ibu atau keluarga.</li>
+    </ul>
+  </section>
+
+  <!-- 3-5. Langkah Komunikasi (Flip Cards) -->
+  <section class="rounded-2xl bg-creme-lighter border border-creme-dark/40 p-6 sm:p-8 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-widest text-warm-gray">Kartu Edukasi Interaktif</span>
+        <h2 class="font-display font-bold text-2xl text-charcoal mt-1">Teknik Komunikasi Kader Posyandu</h2>
+      </div>
+      <p class="text-xs font-medium text-warm-gray">Ketuk atau klik setiap kartu untuk membalik</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <FlipCard
+        frontTag="Langkah 01"
+        frontTitle="Cara Membuka Percakapan"
+        backText="Sapa dengan ramah, tanyakan kabar ibu dan kehamilannya, lalu sampaikan maksud untuk berbagi informasi kesehatan ringan."
+        backHighlight="Ciptakan suasana yang hangat dan tidak terburu-buru."
+      />
+      <FlipCard
+        frontTag="Langkah 02"
+        frontTitle="Cara Menyampaikan Informasi"
+        backText="Gunakan bahasa sehari-hari yang sederhana. Fokus pada hal positif yang bisa dilakukan, seperti gizi seimbang dan pemeriksaan rutin."
+        backHighlight="Hindari istilah medis yang rumit."
+      />
+      <FlipCard
+        frontTag="Langkah 03"
+        frontTitle="Cara Menjawab Pertanyaan"
+        backText="Dengarkan dengan sabar. Jika ada pertanyaan medis yang di luar kewenangan kader, arahkan untuk berkonsultasi dengan bidan atau dokter."
+        backHighlight="Jangan memberikan diagnosis medis."
+      />
+      <FlipCard
+        frontTag="Prinsip Utama"
+        frontTitle="Sikap Bebas Stigma"
+        backText="Jangan pernah menyalahkan ibu atau keluarga. Berikan rasa aman agar masyarakat nyaman berdiskusi dan memeriksakan diri."
+        backHighlight="Empati adalah kunci komunikasi kesehatan."
+      />
+    </div>
+  </section>
+
+  <!-- 6. Hal yang Harus Dihindari -->
+  <section class="rounded-2xl bg-status-error-bg/60 border border-status-error/25 p-6 space-y-3">
+    <h2 class="font-display font-bold text-xl text-status-error">Hal yang Harus Dihindari Saat Berkomunikasi</h2>
+    <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base text-charcoal/90">
+      <li>Menyalahkan ibu atau keluarga atas kondisi kesehatan yang terjadi.</li>
+      <li>Menggunakan bahasa yang menakut-nakuti atau menstigma.</li>
+      <li>Memberikan diagnosis medis atau menjanjikan kepastian tanpa pemeriksaan tenaga kesehatan.</li>
+    </ul>
+  </section>
+
+  <!-- 7. Contoh Percakapan Visual -->
+  <section class="space-y-4">
+    <h2 class="font-display font-bold text-2xl text-charcoal">Contoh Percakapan Kader dengan Masyarakat</h2>
+    <p class="text-sm text-warm-gray">
+      Catatan: Naskah dialog final mengikuti persetujuan client/peneliti.
+    </p>
+
+    <div class="rounded-3xl bg-creme-lighter border border-creme-dark/40 p-6 sm:p-8 space-y-4">
+      <!-- Kader -->
+      <div class="flex flex-col items-start max-w-xl">
+        <span class="text-xs font-bold text-charcoal mb-1">Kader Posyandu</span>
+        <div class="rounded-2xl rounded-tl-sm bg-charcoal text-warm-white px-5 py-3.5 text-sm leading-relaxed shadow-sm">
+          "Selamat pagi, Bu. Bagaimana kabar kehamilannya minggu ini? Boleh saya berbagi sedikit info kesehatan tentang menjaga perkembangan janin sejak awal kehamilan?"
+        </div>
+      </div>
+
+      <!-- Ibu Hamil -->
+      <div class="flex flex-col items-end ml-auto max-w-xl">
+        <span class="text-xs font-bold text-warm-gray mb-1">Ibu Hamil</span>
+        <div class="rounded-2xl rounded-tr-sm bg-warm-white border border-warm-border text-charcoal px-5 py-3.5 text-sm leading-relaxed shadow-sm">
+          "Alhamdulillah baik, Bu Kader. Boleh, info tentang apa ya?"
+        </div>
+      </div>
+
+      <!-- Kader -->
+      <div class="flex flex-col items-start max-w-xl">
+        <span class="text-xs font-bold text-charcoal mb-1">Kader Posyandu</span>
+        <div class="rounded-2xl rounded-tl-sm bg-charcoal text-warm-white px-5 py-3.5 text-sm leading-relaxed shadow-sm">
+          "Kita ingin mengajak ibu-ibu mengenal salah satu kondisi bawaan yaitu celah bibir atau labioshisis. Hal penting yang bisa kita lakukan bersama adalah menjaga asupan gizi seimbang, menghindari asap rokok di rumah, dan rutin periksa ke bidan atau Puskesmas."
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Video Simulasi Komunikasi -->
+  <section class="space-y-4">
+    <h2 class="font-display font-bold text-2xl text-charcoal">Video Simulasi Komunikasi Kader</h2>
+    <VideoPlayer
+      category="Video Panduan Komunikasi"
+      title="Simulasi Komunikasi Kader Posyandu"
+      description="Contoh praktik komunikasi empatik antara kader Posyandu dengan ibu hamil dan masyarakat."
+      duration="± 3 menit"
+    />
+  </section>
+</MaterialLayout>

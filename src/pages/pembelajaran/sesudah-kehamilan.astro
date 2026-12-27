@@ -1,0 +1,70 @@
+---
+import MaterialLayout from '../../layouts/MaterialLayout.astro';
+import FlipCard from '../../components/education/FlipCard.astro';
+---
+
+<MaterialLayout
+  slug="sesudah-kehamilan"
+  title="Kesehatan Sesudah Kehamilan"
+  description="Pendampingan ibu, perawatan bayi, dan dukungan tenaga kesehatan pascapersalinan."
+>
+  <section class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
+    <div class="md:col-span-4 space-y-2">
+      <span class="text-xs font-semibold uppercase tracking-widest text-warm-gray">Pascapersalinan</span>
+      <h2 class="font-display font-bold text-2xl text-charcoal leading-snug">
+        Pendampingan Setelah Persalinan
+      </h2>
+    </div>
+    <div class="md:col-span-8 text-charcoal/85 leading-relaxed">
+      <p>
+        Setelah bayi lahir, perhatian terhadap kesehatan ibu dan bayi tetap berlanjut. Apabila bayi lahir dengan kondisi labioshisis, keluarga membutuhkan informasi yang menenangkan serta arahan yang tepat menuju layanan kesehatan.
+      </p>
+    </div>
+  </section>
+
+  <!-- Flip Cards -->
+  <section class="rounded-2xl bg-creme-lighter border border-creme-dark/40 p-6 sm:p-8 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-widest text-warm-gray">Kartu Edukasi Interaktif</span>
+        <h2 class="font-display font-bold text-2xl text-charcoal mt-1">Langkah Pendampingan Pascapersalinan</h2>
+      </div>
+      <p class="text-xs font-medium text-warm-gray">Ketuk atau klik setiap kartu untuk membalik</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <FlipCard
+        frontTag="01 • Rujukan"
+        frontTitle="Pemeriksaan & Rujukan Tenaga Kesehatan"
+        backText="Segera konsultasikan dengan dokter atau bidan untuk mendapatkan evaluasi medis dan rencana penanganan yang sesuai bagi bayi."
+        backHighlight="Penanganan dini membantu tumbuh kembang bayi lebih optimal."
+      />
+      <FlipCard
+        frontTag="02 • Nutrisi Bayi"
+        frontTitle="Dukungan Pemberian ASI / Nutrisi"
+        backText="Tenaga kesehatan dapat membimbing ibu mengenai teknik menyusui atau pemberian ASI yang nyaman dan aman sesuai kondisi bayi."
+        backHighlight="Pastikan kebutuhan nutrisi bayi tetap terpenuhi dengan baik."
+      />
+      <FlipCard
+        frontTag="03 • Psikologis"
+        frontTitle="Dukungan Emosional Keluarga"
+        backText="Kader dan lingkungan sekitar berperan memberikan semangat dan empati agar ibu tidak merasa sendirian atau disalahkan."
+        backHighlight="Ketenangan ibu sangat mendukung perawatan bayi."
+      />
+      <FlipCard
+        frontTag="04 • Posyandu"
+        frontTitle="Pemantauan Tumbuh Kembang"
+        backText="Rutin membawa bayi ke Posyandu atau fasilitas kesehatan untuk memantau berat badan, imunisasi, dan tumbuh kembangnya."
+        backHighlight="Pemantauan berkala memastikan bayi tumbuh sehat."
+      />
+    </div>
+  </section>
+
+  <section class="rounded-2xl bg-warm-beige border border-warm-border p-6 space-y-3">
+    <h2 class="font-display font-bold text-xl text-charcoal">Ringkasan Materi</h2>
+    <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base">
+      <li>Bayi dengan labioshisis memerlukan evaluasi dan pendampingan tenaga kesehatan.</li>
+      <li>Dukungan keluarga dan kader sangat penting bagi kesehatan fisik dan mental ibu pascapersalinan.</li>
+    </ul>
+  </section>
+</MaterialLayout>

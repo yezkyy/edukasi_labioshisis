@@ -1,0 +1,462 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import VideoPlayer from '../components/education/VideoPlayer.astro';
+import { materials } from '../data/materials';
+
+const featuredMaterial = materials[0];
+const secondaryMaterials = materials.slice(1, 4);
+---
+
+<BaseLayout title="Beranda">
+  <!-- Subtle Top Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-[2px] z-[60] pointer-events-none bg-transparent">
+    <div id="scroll-progress-bar" class="h-full bg-charcoal w-0 transition-[width] duration-75"></div>
+  </div>
+
+  <!-- Kinetic Editorial Hero Section -->
+  <section class="relative border-b border-warm-border bg-warm-white overflow-hidden">
+    <div data-parallax="0.08" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 md:pt-24 md:pb-28 will-change-transform">
+      <div class="relative max-w-4xl mx-auto text-center">
+
+        <!-- Left Floating Fanned Topic Cards (01-04, Auto-Switch & Hover-to-Front) -->
+        <div class="hidden md:flex items-center justify-center absolute -left-10 lg:-left-16 top-6 z-10 hero-stagger pointer-events-auto">
+          <div id="hero-card-deck" class="relative w-56 h-40 hero-float-slow">
+            <a href="/pembelajaran/pengertian/" data-deck-card="0" class="hero-deck-card absolute w-28 h-20 rounded-xl bg-creme border border-creme-dark/50 p-3 shadow-soft flex flex-col justify-between text-left transition-all duration-500 ease-out">
+              <span class="text-[10px] font-bold text-charcoal/70">01</span>
+              <span class="font-display font-bold text-xs text-charcoal">Pengertian</span>
+            </a>
+            <a href="/pembelajaran/proses-terjadinya/" data-deck-card="1" class="hero-deck-card absolute w-28 h-20 rounded-xl bg-warm-beige border border-warm-border p-3 shadow-soft flex flex-col justify-between text-left transition-all duration-500 ease-out">
+              <span class="text-[10px] font-bold text-warm-gray">02</span>
+              <span class="font-display font-bold text-xs text-charcoal">Proses</span>
+            </a>
+            <a href="/pembelajaran/faktor-risiko/" data-deck-card="2" class="hero-deck-card absolute w-28 h-20 rounded-xl bg-warm-white border border-warm-border p-3 shadow-soft flex flex-col justify-between text-left transition-all duration-500 ease-out">
+              <span class="text-[10px] font-bold text-warm-gray">03</span>
+              <span class="font-display font-bold text-xs text-charcoal">Faktor Risiko</span>
+            </a>
+            <a href="/pembelajaran/pencegahan/" data-deck-card="3" class="hero-deck-card absolute w-28 h-20 rounded-xl bg-charcoal text-creme p-3 shadow-card flex flex-col justify-between text-left transition-all duration-500 ease-out">
+              <span class="text-[10px] font-bold text-creme/70">04</span>
+              <span class="font-display font-bold text-xs text-creme">Pencegahan</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Top-Right Floating Interactive Pill -->
+        <div class="hidden md:block absolute -right-4 lg:-right-8 top-2 z-10 hero-stagger">
+          <div class="hero-float-medium inline-flex items-center gap-2 rounded-full bg-creme border border-creme-dark/40 p-1.5 shadow-soft">
+            <span class="w-6 h-6 rounded-full bg-warm-white flex items-center justify-center text-charcoal">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+              </svg>
+            </span>
+            <span class="pr-3 text-xs font-bold text-charcoal">Posyandu Dahlia</span>
+          </div>
+        </div>
+
+        <!-- Bottom-Right Floating Icon Cluster -->
+        <div class="hidden md:flex items-center absolute -right-6 lg:-right-12 bottom-8 z-10 hero-stagger">
+          <div class="relative w-36 h-24 hero-float-reverse">
+            <div class="absolute left-0 top-2 w-12 h-12 rounded-xl bg-charcoal text-creme flex items-center justify-center shadow-soft -rotate-12">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+              </svg>
+            </div>
+            <div class="absolute left-9 top-4 w-12 h-12 rounded-xl bg-warm-white border border-warm-border text-charcoal flex items-center justify-center shadow-soft rotate-6">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+            </div>
+            <div class="absolute left-18 top-1 w-12 h-12 rounded-xl bg-creme border border-creme-dark/40 text-charcoal flex items-center justify-center shadow-soft rotate-12" style="left: 4.5rem;">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Eyebrow -->
+        <div class="hero-stagger inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-creme-lighter border border-creme-dark/40 text-[11px] font-semibold uppercase tracking-widest text-charcoal mb-6">
+          <span class="w-2 h-2 rounded-full bg-charcoal animate-pulse"></span>
+          <span>Media Edukasi Kesehatan • Kota Bandung</span>
+        </div>
+
+        <!-- Dominant 3-Line Kinetic Headline -->
+        <h1 class="hero-stagger font-display font-extrabold text-4xl sm:text-6xl lg:text-[4.25rem] text-charcoal leading-[1.05] tracking-tight">
+          <span class="block">Kenali Labioshisis,</span>
+          <span class="block mt-1">Pahami Faktor Risikonya,</span>
+          <span class="block mt-1 text-charcoal/85">
+            <span class="inline-block px-4 py-0.5 rounded-2xl bg-creme border border-creme-dark/40 text-charcoal">Cegah Sejak Dini.</span>
+          </span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="hero-stagger mt-7 text-base sm:text-lg text-charcoal/75 leading-relaxed max-w-xl mx-auto">
+          Platform pembelajaran interaktif untuk membantu kader Posyandu dan masyarakat memahami informasi seputar labioshisis secara tepat, empatik, dan mudah diterapkan.
+        </p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="hero-stagger mt-8 flex flex-wrap items-center justify-center gap-3.5">
+          <a
+            href="/pembelajaran/"
+            class="group inline-flex items-center gap-3 pl-7 pr-5 py-3.5 rounded-full bg-charcoal text-creme font-semibold text-sm sm:text-base hover:bg-charcoal-light hover:-translate-y-0.5 transition-all shadow-soft"
+          >
+            <span>Mulai Belajar</span>
+            <span class="w-7 h-7 rounded-full bg-creme text-charcoal flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </span>
+          </a>
+          <a
+            href="/kuis/"
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-charcoal/25 text-charcoal font-semibold text-sm sm:text-base hover:bg-creme-lighter transition-colors"
+          >
+            <span>Coba Kuis Interaktif</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Introduction Section (Editorial Split with Parallax) -->
+  <section class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-24 reveal-section overflow-hidden">
+    <div data-parallax="-0.06" aria-hidden="true" class="hidden md:block absolute right-10 top-12 w-32 h-32 rounded-full bg-creme/40 pointer-events-none -z-10"></div>
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
+      <div class="md:col-span-4 space-y-2" data-parallax="-0.02">
+        <span class="text-xs font-semibold uppercase tracking-widest text-warm-gray">Pengenalan Topik</span>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-charcoal leading-tight">
+          Apa itu Labioshisis?
+        </h2>
+      </div>
+      <div class="md:col-span-8 space-y-5 text-base sm:text-lg text-charcoal/85 leading-relaxed">
+        <p>
+          Labioshisis (celah bibir) adalah kondisi bawaan lahir ketika jaringan bibir bagian atas tidak menyatu secara sempurna pada masa awal perkembangan janin di dalam kandungan.
+        </p>
+        <p class="text-base text-charcoal/75">
+          Kondisi ini bukan disebabkan oleh kesalahan ibu atau mitos tertentu, melainkan dipengaruhi oleh berbagai faktor yang saling berkaitan. Dengan pemahaman yang tepat, kader Posyandu dapat mendampingi masyarakat dengan informasi yang empatik dan bebas stigma.
+        </p>
+        <div class="pt-2">
+          <a href="/pembelajaran/pengertian/" class="group inline-flex items-center gap-2 text-sm font-semibold text-charcoal px-4 py-2 -ml-4 rounded-full hover:bg-creme-lighter transition-colors">
+            <span>Baca selengkapnya di Materi 01</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Learning Objectives (Numbered Editorial List) -->
+  <section class="bg-warm-beige/60 border-y border-warm-border py-20 md:py-24 reveal-section">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+        <div class="lg:col-span-4 space-y-3">
+          <span class="text-xs font-semibold uppercase tracking-widest text-warm-gray">Tujuan Pembelajaran</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-charcoal leading-tight">
+            Fokus Pemahaman Kader &amp; Masyarakat
+          </h2>
+          <p class="text-sm text-charcoal/75 leading-relaxed">
+            Empat kompetensi utama yang dibangun melalui rangkaian materi dan latihan pada website ini.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 divide-y divide-warm-border border-y border-warm-border">
+          <div class="group py-5 sm:py-6 px-3 -mx-3 rounded-xl grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline hover:bg-warm-white/80 transition-colors">
+            <span class="sm:col-span-2 font-display font-bold text-sm text-warm-gray group-hover:text-charcoal transition-colors">01</span>
+            <h3 class="sm:col-span-4 font-display font-bold text-lg text-charcoal group-hover:translate-x-1 transition-transform">Konsep Dasar</h3>
+            <p class="sm:col-span-6 text-sm text-charcoal/80 leading-relaxed">
+              Mengenal pengertian dan proses terbentuknya celah bibir pada masa awal kehamilan.
+            </p>
+          </div>
+          <div class="group py-5 sm:py-6 px-3 -mx-3 rounded-xl grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline hover:bg-warm-white/80 transition-colors">
+            <span class="sm:col-span-2 font-display font-bold text-sm text-warm-gray group-hover:text-charcoal transition-colors">02</span>
+            <h3 class="sm:col-span-4 font-display font-bold text-lg text-charcoal group-hover:translate-x-1 transition-transform">Faktor Risiko</h3>
+            <p class="sm:col-span-6 text-sm text-charcoal/80 leading-relaxed">
+              Mengetahui faktor-faktor yang dapat meningkatkan risiko tanpa menyalahkan keluarga.
+            </p>
+          </div>
+          <div class="group py-5 sm:py-6 px-3 -mx-3 rounded-xl grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline hover:bg-warm-white/80 transition-colors">
+            <span class="sm:col-span-2 font-display font-bold text-sm text-warm-gray group-hover:text-charcoal transition-colors">03</span>
+            <h3 class="sm:col-span-4 font-display font-bold text-lg text-charcoal group-hover:translate-x-1 transition-transform">Upaya Pencegahan</h3>
+            <p class="sm:col-span-6 text-sm text-charcoal/80 leading-relaxed">
+              Mempelajari langkah menjaga kesehatan sebelum, selama, dan sesudah kehamilan.
+            </p>
+          </div>
+          <div class="group py-5 sm:py-6 px-3 -mx-3 rounded-xl grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline hover:bg-warm-white/80 transition-colors">
+            <span class="sm:col-span-2 font-display font-bold text-sm text-warm-gray group-hover:text-charcoal transition-colors">04</span>
+            <h3 class="sm:col-span-4 font-display font-bold text-lg text-charcoal group-hover:translate-x-1 transition-transform">Komunikasi Empatik</h3>
+            <p class="sm:col-span-6 text-sm text-charcoal/80 leading-relaxed">
+              Melatih cara kader menyampaikan edukasi kepada ibu hamil dan masyarakat dengan tepat.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Learning Preview (Interactive Category Filter + Editorial Grid) -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-24 reveal-section" id="kurikulum-preview">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-widest text-warm-gray">Kurikulum Edukasi</span>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-charcoal mt-2">
+          Jelajahi Materi Pembelajaran
+        </h2>
+      </div>
+
+      <!-- Interactive Category Filter Pills -->
+      <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter kategori materi">
+        <button type="button" role="tab" aria-selected="true" data-filter="all" class="filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-charcoal text-creme transition-colors">
+          Semua
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-filter="Dasar" class="filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-warm-beige text-charcoal hover:bg-creme-light transition-colors">
+          Dasar
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-filter="Risiko & Pencegahan" class="filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-warm-beige text-charcoal hover:bg-creme-light transition-colors">
+          Risiko &amp; Pencegahan
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-filter="Periode Kehamilan" class="filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-warm-beige text-charcoal hover:bg-creme-light transition-colors">
+          Kehamilan
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Featured First Material -->
+      <a
+        href={featuredMaterial.href}
+        class="material-card lg:col-span-5 group rounded-2xl bg-creme-lighter border border-creme-dark/40 p-8 flex flex-col justify-between hover:border-charcoal/40 transition-colors"
+      >
+        <div class="space-y-4">
+          <div class="flex items-center justify-between text-xs font-semibold text-charcoal/70">
+            <span>Materi {featuredMaterial.number} • {featuredMaterial.category}</span>
+            <span>{featuredMaterial.estimatedTime}</span>
+          </div>
+          <h3 class="font-display font-bold text-2xl sm:text-3xl text-charcoal">
+            {featuredMaterial.title}
+          </h3>
+          <p class="text-base text-charcoal/80 leading-relaxed">
+            {featuredMaterial.shortDesc}
+          </p>
+        </div>
+        <span class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-charcoal">
+          <span>Mulai dari materi pertama</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        </span>
+      </a>
+
+      <!-- Filterable Materials List -->
+      <div class="lg:col-span-7 divide-y divide-warm-border border-y border-warm-border" id="home-materials-list">
+        {materials.slice(1, 7).map((item) => (
+          <a
+            href={item.href}
+            data-category={item.category}
+            class="home-material-item group py-4 px-3 flex items-start justify-between gap-4 hover:bg-creme-lighter/60 transition-colors"
+          >
+            <div class="space-y-1">
+              <div class="flex items-center gap-3 text-xs text-warm-gray">
+                <span class="font-bold text-charcoal">{item.number}</span>
+                <span>•</span>
+                <span>{item.category}</span>
+                <span>•</span>
+                <span>{item.estimatedTime}</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-charcoal group-hover:translate-x-1 transition-transform">
+                {item.title}
+              </h3>
+              <p class="text-sm text-charcoal/75 leading-relaxed">
+                {item.shortDesc}
+              </p>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-charcoal/50 group-hover:text-charcoal group-hover:translate-x-0.5 transition-all shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-8 text-right">
+      <a href="/pembelajaran/" class="group inline-flex items-center gap-1.5 text-sm font-semibold text-charcoal px-4 py-2 rounded-full hover:bg-creme-lighter transition-colors">
+        <span>Lihat seluruh 8 modul pembelajaran</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Video Preview -->
+  <section class="bg-warm-beige/50 border-y border-warm-border py-20 md:py-24 reveal-section">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-semibold uppercase tracking-widest text-warm-gray">Media Audio-Visual</span>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-charcoal mt-2">
+          Video Edukasi Labioshisis
+        </h2>
+        <p class="text-sm sm:text-base text-charcoal/80 mt-2">
+          Simak video edukasi untuk membantu pemahaman mengenai labioshisis, faktor risiko, serta pencegahannya.
+        </p>
+      </div>
+
+      <div class="max-w-3xl mx-auto">
+        <VideoPlayer
+          category="Video Edukasi"
+          title="Mengenal Labioshisis, Faktor Risiko, dan Pencegahannya"
+          description="Video edukasi audio-visual untuk kader Posyandu dan masyarakat."
+          youtubeId="FBfOzoc-U3Q"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Panduan Kader & CTA Kuis (Asymmetric Split Band) -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-24 reveal-section">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Panduan Kader -->
+      <div class="lg:col-span-7 rounded-2xl bg-creme-light border border-creme-dark/40 p-8 sm:p-10 flex flex-col justify-between space-y-6">
+        <div class="space-y-3">
+          <span class="text-xs font-semibold uppercase tracking-widest text-charcoal/70">
+            Khusus Kader Posyandu
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-charcoal">
+            Panduan Edukasi &amp; Komunikasi Kader
+          </h2>
+          <p class="text-sm sm:text-base text-charcoal/80 leading-relaxed max-w-xl">
+            Pelajari cara membuka percakapan, menyampaikan informasi pencegahan dengan bahasa sederhana, serta hal-hal yang perlu dihindari agar masyarakat merasa nyaman.
+          </p>
+        </div>
+        <div>
+          <a
+            href="/pembelajaran/panduan-kader/"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-charcoal text-creme text-sm font-semibold hover:bg-charcoal-light transition-colors"
+          >
+            <span>Buka Panduan Kader</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- CTA Kuis -->
+      <div class="lg:col-span-5 rounded-2xl bg-charcoal text-warm-white p-8 sm:p-10 flex flex-col justify-between space-y-6">
+        <div class="space-y-3">
+          <span class="text-xs font-semibold uppercase tracking-widest text-creme/75">
+            Evaluasi Mandiri
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-creme">
+            Uji Pemahaman Anda
+          </h2>
+          <p class="text-sm sm:text-base text-warm-white/80 leading-relaxed">
+            Kerjakan kuis interaktif dengan perhitungan skor otomatis dan pembahasan lengkap.
+          </p>
+        </div>
+        <div>
+          <a
+            href="/kuis/"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-creme text-charcoal text-sm font-semibold hover:bg-creme-light transition-colors"
+          >
+            <span>Mulai Kuis Interaktif</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initAnimations } from '../scripts/animations';
+  initAnimations();
+
+  // Interactive category filter on homepage
+  const filterPills = document.querySelectorAll<HTMLButtonElement>('.filter-pill');
+  const materialItems = document.querySelectorAll<HTMLElement>('.home-material-item');
+
+  filterPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const selected = pill.getAttribute('data-filter') || 'all';
+
+      filterPills.forEach((p) => {
+        const isActive = p === pill;
+        p.setAttribute('aria-selected', String(isActive));
+        p.className = isActive
+          ? 'filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-charcoal text-creme transition-colors'
+          : 'filter-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-warm-beige text-charcoal hover:bg-creme-light transition-colors';
+      });
+
+      materialItems.forEach((item) => {
+        const cat = item.getAttribute('data-category');
+        const show = selected === 'all' || cat === selected;
+        item.classList.toggle('hidden', !show);
+      });
+    });
+  });
+
+  // Hero Fanned Card Deck: Smooth auto-switch every 4s & stable in-place hover-to-front
+  const deckContainer = document.getElementById('hero-card-deck');
+  const deckCards = Array.from(document.querySelectorAll<HTMLElement>('.hero-deck-card'));
+  if (deckContainer && deckCards.length === 4) {
+    const slots = [
+      { x: 0, y: 20, rot: -14, z: 10, scale: 0.94 },
+      { x: 24, y: 12, rot: -7, z: 20, scale: 0.97 },
+      { x: 48, y: 6, rot: -1, z: 30, scale: 1.0 },
+      { x: 72, y: 0, rot: 4, z: 40, scale: 1.04 },
+    ];
+
+    let activeFrontIndex = 3;
+    let hoveredCardIndex: number | null = null;
+    let isDeckHovered = false;
+
+    const applyDeckPositions = () => {
+      deckCards.forEach((card, idx) => {
+        const offset = (idx - activeFrontIndex + 3 + 4) % 4;
+        const slot = slots[offset];
+        const isThisHovered = hoveredCardIndex === idx;
+        // Spread cards slightly wider when any card is hovered so none get buried
+        const spreadX = isDeckHovered ? slot.x + (offset - 1.5) * 10 : slot.x;
+        const yOffset = isThisHovered ? slot.y - 14 : slot.y;
+        const scale = isThisHovered ? 1.07 : slot.scale;
+        const zIndex = isThisHovered ? 50 : slot.z;
+
+        card.style.transform = `translate3d(${spreadX}px, ${yOffset}px, 0) rotate(${slot.rot}deg) scale(${scale})`;
+        card.style.zIndex = String(zIndex);
+      });
+    };
+
+    applyDeckPositions();
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced) {
+      setInterval(() => {
+        if (!isDeckHovered) {
+          activeFrontIndex = (activeFrontIndex + 1) % 4;
+          applyDeckPositions();
+        }
+      }, 4000);
+    }
+
+    deckContainer.addEventListener('mouseenter', () => {
+      isDeckHovered = true;
+    });
+
+    deckContainer.addEventListener('mouseleave', () => {
+      isDeckHovered = false;
+      hoveredCardIndex = null;
+      applyDeckPositions();
+    });
+
+    deckCards.forEach((card, idx) => {
+      card.addEventListener('mouseenter', () => {
+        hoveredCardIndex = idx;
+        applyDeckPositions();
+      });
+    });
+  }
+</script>

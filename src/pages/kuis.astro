@@ -1,0 +1,554 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/navigation/Breadcrumb.astro';
+import { quizQuestions } from '../data/questions';
+import { getMaxScore } from '../scripts/quizEngine';
+
+const totalQuestions = quizQuestions.length;
+const maxScore = getMaxScore(quizQuestions);
+---
+
+<BaseLayout
+  title="Kuis Interaktif"
+  description="Uji pemahaman Anda mengenai materi labioshisis, faktor risiko, upaya pencegahan, dan komunikasi kader."
+>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+    <Breadcrumb items={[{ label: 'Beranda', href: '/' }, { label: 'Kuis Interaktif' }]} />
+
+    <!-- 1. Halaman Instruksi -->
+    <div id="quiz-intro" class="space-y-8">
+      <div class="space-y-4 pb-8 border-b border-warm-border">
+        <span class="text-xs font-semibold uppercase tracking-widest text-warm-gray">
+          Evaluasi Pemahaman • Kader Posyandu Dahlia
+        </span>
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-charcoal leading-tight">
+          Kuis Interaktif Kenali Labio
+        </h1>
+        <p class="text-base sm:text-lg text-charcoal/80 leading-relaxed max-w-2xl">
+          Uji pemahaman Anda setelah mempelajari materi. Setiap jawaban langsung mendapatkan pembahasan dan skor dihitung otomatis di perangkat Anda.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-2xl bg-creme-lighter border border-creme-dark/30 p-5">
+          <span class="block text-xs font-medium text-warm-gray">Jumlah Soal</span>
+          <span class="font-display font-bold text-2xl text-charcoal mt-1 block">{totalQuestions} Pertanyaan</span>
+        </div>
+        <div class="rounded-2xl bg-creme-lighter border border-creme-dark/30 p-5">
+          <span class="block text-xs font-medium text-warm-gray">Skor Maksimum</span>
+          <span class="font-display font-bold text-2xl text-charcoal mt-1 block">{maxScore} Poin</span>
+        </div>
+        <div class="rounded-2xl bg-creme-lighter border border-creme-dark/30 p-5">
+          <span class="block text-xs font-medium text-warm-gray">Privasi</span>
+          <span class="font-display font-bold text-base text-charcoal mt-1 block">Dihitung lokal di perangkat</span>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-warm-beige/70 border border-warm-border p-6 space-y-2.5 text-sm text-charcoal/85">
+        <h2 class="font-display font-bold text-base text-charcoal">Cara Pengerjaan:</h2>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li>Pilih salah satu opsi jawaban (bisa klik langsung atau tekan tombol <strong>A–D</strong> / <strong>1–4</strong> di keyboard).</li>
+          <li>Tekan <strong>Konfirmasi Jawaban</strong> (atau <strong>Enter</strong>) untuk melihat status benar/salah dan pembahasannya.</li>
+          <li>Anda dapat meninjau kembali seluruh jawaban di halaman hasil akhir.</li>
+        </ul>
+      </div>
+
+      <div>
+        <button
+          type="button"
+          id="btn-start-quiz"
+          class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-charcoal text-creme font-semibold text-base hover:bg-charcoal-light transition-colors"
+        >
+          <span>Mulai Kuis Sekarang</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. Halaman Pengerjaan Kuis -->
+    <div id="quiz-active" class="hidden space-y-6">
+      <!-- Progress Header with Live Score & Streak -->
+      <div class="rounded-2xl bg-warm-white border border-warm-border p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 text-sm font-semibold text-charcoal">
+          <div class="flex items-center gap-3">
+            <span id="quiz-progress-label" class="font-display font-bold">Soal 1 dari {totalQuestions}</span>
+            <span id="quiz-answered-count" class="text-xs font-medium text-warm-gray">0 terjawab</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="btn-toggle-sound"
+              aria-pressed="true"
+              aria-label="Matikan atau nyalakan suara notifikasi"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warm-beige text-xs font-semibold text-charcoal hover:bg-creme-light transition-colors"
+            >
+              <svg id="icon-sound-on" xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+              <svg id="icon-sound-off" xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/>
+              </svg>
+              <span id="label-sound">Suara</span>
+            </button>
+            <span id="quiz-streak-badge" class="hidden inline-flex items-center gap-1 px-3 py-1 rounded-full bg-creme text-xs font-bold text-charcoal">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              <span id="quiz-streak-text">0 Beruntun</span>
+            </span>
+            <span id="quiz-live-score" class="px-3 py-1 rounded-full bg-charcoal text-creme text-xs font-bold">Skor: 0</span>
+            <span id="quiz-points-badge" class="px-3 py-1 rounded-full bg-warm-beige text-xs font-bold text-charcoal">+{quizQuestions[0].points} poin</span>
+          </div>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-warm-beige overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-charcoal rounded-full transition-all duration-500 ease-out" style="width: 20%"></div>
+        </div>
+        <div id="quiz-nav-dots" class="flex flex-wrap gap-2" aria-label="Navigasi nomor soal"></div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="quiz-question-card" class="rounded-2xl bg-warm-white border border-warm-border p-6 sm:p-8 space-y-6">
+        <h2 id="quiz-question-text" class="font-display font-bold text-xl sm:text-2xl text-charcoal leading-snug"></h2>
+
+        <!-- Quizizz-style 2x2 Option Grid -->
+        <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" role="radiogroup" aria-labelledby="quiz-question-text"></div>
+
+        <!-- Confirm Button -->
+        <div id="quiz-confirm-wrap" class="pt-2 flex items-center justify-between gap-4">
+          <button
+            type="button"
+            id="btn-confirm-answer"
+            disabled
+            class="px-6 py-3 rounded-full bg-charcoal text-creme font-semibold text-sm sm:text-base disabled:opacity-40 disabled:cursor-not-allowed hover:bg-charcoal-light transition-colors"
+          >
+            Konfirmasi Jawaban
+          </button>
+          <span class="hidden sm:inline text-xs text-warm-gray">Tip: Tekan A–D untuk memilih, Enter untuk konfirmasi</span>
+        </div>
+
+        <!-- Feedback & Explanation -->
+        <div id="quiz-feedback" class="hidden rounded-2xl p-5 border space-y-2">
+          <div class="flex items-center gap-2 font-display font-bold text-base" id="quiz-feedback-title"></div>
+          <p id="quiz-feedback-explanation" class="text-sm sm:text-base text-charcoal/90 leading-relaxed"></p>
+        </div>
+
+        <!-- Prev / Next Controls -->
+        <div class="pt-4 border-t border-warm-border flex items-center justify-between gap-4">
+          <button
+            type="button"
+            id="btn-prev-question"
+            class="px-5 py-2.5 rounded-full border border-warm-border text-charcoal text-sm font-semibold hover:bg-warm-beige disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          >
+            Sebelumnya
+          </button>
+          <button
+            type="button"
+            id="btn-next-question"
+            class="px-6 py-2.5 rounded-full bg-charcoal text-creme text-sm font-semibold hover:bg-charcoal-light disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          >
+            Selanjutnya
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Halaman Hasil Akhir -->
+    <div id="quiz-result" class="hidden space-y-10">
+      <div class="rounded-2xl bg-warm-white border border-warm-border p-6 sm:p-10 space-y-8">
+        <div class="text-center space-y-3 max-w-xl mx-auto">
+          <span class="text-xs font-semibold uppercase tracking-widest text-warm-gray">
+            Hasil Kuis Anda
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-charcoal">
+            Ringkasan Skor
+          </h2>
+          <p id="result-message" class="text-base text-charcoal/80"></p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="rounded-2xl bg-charcoal text-creme p-5 text-center">
+            <span class="block text-xs text-creme/80">Skor Akhir</span>
+            <span id="res-score" class="font-display font-extrabold text-3xl mt-1 block">0</span>
+          </div>
+          <div class="rounded-2xl bg-creme-lighter border border-creme-dark/30 p-5 text-center">
+            <span class="block text-xs text-warm-gray">Skor Maksimum</span>
+            <span id="res-max" class="font-display font-extrabold text-3xl text-charcoal mt-1 block">0</span>
+          </div>
+          <div class="rounded-2xl bg-creme-lighter border border-creme-dark/30 p-5 text-center">
+            <span class="block text-xs text-warm-gray">Persentase</span>
+            <span id="res-percent" class="font-display font-extrabold text-3xl text-charcoal mt-1 block">0%</span>
+          </div>
+          <div class="rounded-2xl bg-creme-lighter border border-creme-dark/30 p-5 text-center">
+            <span class="block text-xs text-warm-gray">Benar / Salah</span>
+            <span id="res-counts" class="font-display font-extrabold text-2xl text-charcoal mt-1 block">0 / 0</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+          <button
+            type="button"
+            id="btn-reset-quiz"
+            class="px-6 py-3 rounded-full bg-charcoal text-creme font-semibold text-sm sm:text-base hover:bg-charcoal-light transition-colors"
+          >
+            Ulangi Kuis
+          </button>
+          <a
+            href="/pembelajaran/"
+            class="px-6 py-3 rounded-full border border-charcoal/25 text-charcoal font-semibold text-sm sm:text-base hover:bg-creme-lighter transition-colors"
+          >
+            Kembali ke Materi Pembelajaran
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Review Section -->
+      <div class="space-y-4">
+        <h3 class="font-display font-bold text-xl text-charcoal">Tinjauan Jawaban &amp; Pembahasan</h3>
+        <div id="result-review-list" class="divide-y divide-warm-border border-y border-warm-border"></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import gsap from 'gsap';
+  import { quizQuestions, type OptionKey } from '../data/questions';
+  import { calculateQuizResult } from '../scripts/quizEngine';
+
+  const introEl = document.getElementById('quiz-intro')!;
+  const activeEl = document.getElementById('quiz-active')!;
+  const resultEl = document.getElementById('quiz-result')!;
+  const questionCard = document.getElementById('quiz-question-card')!;
+
+  const btnStart = document.getElementById('btn-start-quiz')!;
+  const btnConfirm = document.getElementById('btn-confirm-answer') as HTMLButtonElement;
+  const btnPrev = document.getElementById('btn-prev-question') as HTMLButtonElement;
+  const btnNext = document.getElementById('btn-next-question') as HTMLButtonElement;
+  const btnReset = document.getElementById('btn-reset-quiz')!;
+
+  const progressLabel = document.getElementById('quiz-progress-label')!;
+  const answeredCountEl = document.getElementById('quiz-answered-count')!;
+  const streakBadge = document.getElementById('quiz-streak-badge')!;
+  const liveScoreEl = document.getElementById('quiz-live-score')!;
+  const pointsBadge = document.getElementById('quiz-points-badge')!;
+  const progressBar = document.getElementById('quiz-progress-bar')!;
+  const navDots = document.getElementById('quiz-nav-dots')!;
+  const questionText = document.getElementById('quiz-question-text')!;
+  const optionsWrap = document.getElementById('quiz-options')!;
+  const confirmWrap = document.getElementById('quiz-confirm-wrap')!;
+  const feedbackEl = document.getElementById('quiz-feedback')!;
+  const feedbackTitle = document.getElementById('quiz-feedback-title')!;
+  const feedbackExplanation = document.getElementById('quiz-feedback-explanation')!;
+  const reviewListEl = document.getElementById('result-review-list')!;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const btnToggleSound = document.getElementById('btn-toggle-sound')!;
+  const iconSoundOn = document.getElementById('icon-sound-on')!;
+  const iconSoundOff = document.getElementById('icon-sound-off')!;
+  const labelSound = document.getElementById('label-sound')!;
+  const streakTextEl = document.getElementById('quiz-streak-text')!;
+  let soundEnabled = true;
+
+  btnToggleSound.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    btnToggleSound.setAttribute('aria-pressed', String(soundEnabled));
+    iconSoundOn.classList.toggle('hidden', !soundEnabled);
+    iconSoundOff.classList.toggle('hidden', soundEnabled);
+    labelSound.textContent = soundEnabled ? 'Suara' : 'Bisu';
+  });
+
+  function playFeedbackSound(isCorrect: boolean) {
+    if (!soundEnabled) return;
+    try {
+      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+      const now = ctx.currentTime;
+
+      const playTone = (freq: number, startOffset: number, duration: number, type: OscillatorType = 'sine', peakGain = 0.16) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now + startOffset);
+        gain.gain.setValueAtTime(0.001, now + startOffset);
+        gain.gain.exponentialRampToValueAtTime(peakGain, now + startOffset + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + startOffset + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + startOffset);
+        osc.stop(now + startOffset + duration);
+      };
+
+      if (isCorrect) {
+        // Uplifting 3-note chime (C5 -> E5 -> G5)
+        playTone(523.25, 0, 0.14, 'sine', 0.16);
+        playTone(659.25, 0.09, 0.16, 'sine', 0.16);
+        playTone(783.99, 0.18, 0.25, 'sine', 0.18);
+      } else {
+        // Clear mid-range descending buzzer (E4 -> C4) audible on all speakers
+        playTone(329.63, 0, 0.16, 'sawtooth', 0.14);
+        playTone(261.63, 0.13, 0.26, 'sawtooth', 0.14);
+      }
+    } catch {
+      // Ignore audio errors if blocked by browser policy
+    }
+  }
+
+  let currentIndex = 0;
+  let streakCount = 0;
+  let draftSelections: Record<string, OptionKey> = {};
+  let confirmedAnswers: Record<string, OptionKey> = {};
+
+  function updateLiveStats() {
+    const summary = calculateQuizResult(quizQuestions, confirmedAnswers);
+    liveScoreEl.textContent = `Skor: ${summary.totalScore}`;
+    if (streakCount >= 2) {
+      streakBadge.classList.remove('hidden');
+      streakTextEl.textContent = `${streakCount} Beruntun`;
+      if (!prefersReducedMotion) {
+        gsap.fromTo(streakBadge, { scale: 0.8 }, { scale: 1, duration: 0.35, ease: 'back.out(2)' });
+      }
+    } else {
+      streakBadge.classList.add('hidden');
+    }
+  }
+
+  function animateElement(el: HTMLElement) {
+    if (prefersReducedMotion) return;
+    gsap.fromTo(el, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power2.out', clearProps: 'transform,opacity' });
+  }
+
+  function renderNavDots() {
+    navDots.innerHTML = '';
+    quizQuestions.forEach((q, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = String(idx + 1);
+      const isCurrent = idx === currentIndex;
+      const confirmed = confirmedAnswers[q.id];
+
+      let dotClass = 'bg-warm-beige text-charcoal/70 hover:bg-creme-light';
+      if (isCurrent) {
+        dotClass = 'bg-charcoal text-creme';
+      } else if (confirmed) {
+        dotClass = confirmed === q.correctKey
+          ? 'bg-status-success-bg text-status-success border border-status-success/40'
+          : 'bg-status-error-bg text-status-error border border-status-error/40';
+      }
+
+      btn.className = `w-8 h-8 rounded-lg text-xs font-bold transition-colors ${dotClass}`;
+      btn.setAttribute('aria-label', `Buka soal ${idx + 1}`);
+      btn.addEventListener('click', () => {
+        currentIndex = idx;
+        renderQuestion(true);
+      });
+      navDots.appendChild(btn);
+    });
+  }
+
+  function renderQuestion(animate = false) {
+    const q = quizQuestions[currentIndex];
+    const total = quizQuestions.length;
+    const confirmed = confirmedAnswers[q.id];
+    const selected = confirmed ?? draftSelections[q.id];
+
+    progressLabel.textContent = `Soal ${currentIndex + 1} dari ${total}`;
+    answeredCountEl.textContent = `${Object.keys(confirmedAnswers).length} terjawab`;
+    pointsBadge.textContent = `Bobot: ${q.points} poin`;
+    progressBar.style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+    questionText.textContent = q.question;
+    optionsWrap.innerHTML = '';
+
+    (['A', 'B', 'C', 'D'] as OptionKey[]).forEach((key) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', String(selected === key));
+
+      let styleClass = 'bg-warm-white border-warm-border text-charcoal hover:border-charcoal/40 hover:bg-creme-lighter/40';
+      if (confirmed) {
+        if (key === q.correctKey) {
+          styleClass = 'bg-status-success-bg border-status-success text-charcoal font-semibold';
+        } else if (selected === key && key !== q.correctKey) {
+          styleClass = 'bg-status-error-bg border-status-error text-charcoal';
+        } else {
+          styleClass = 'bg-warm-white border-warm-border text-charcoal/55';
+        }
+      } else if (selected === key) {
+        styleClass = 'bg-creme-light border-charcoal text-charcoal font-semibold';
+      }
+
+      btn.className = `w-full h-full text-left p-4 sm:p-5 rounded-2xl border-2 transition-all duration-200 flex items-start gap-3.5 ${!confirmed ? 'hover:-translate-y-0.5 hover:shadow-soft' : ''} ${styleClass}`;
+      btn.disabled = Boolean(confirmed);
+
+      btn.innerHTML = `
+        <span class="w-7 h-7 rounded-lg bg-warm-beige border border-warm-border flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">${key}</span>
+        <span class="text-sm sm:text-base leading-relaxed">${q.options[key]}</span>
+      `;
+
+      if (!confirmed) {
+        btn.addEventListener('click', () => {
+          draftSelections[q.id] = key;
+          renderQuestion(false);
+        });
+      }
+
+      optionsWrap.appendChild(btn);
+    });
+
+    if (confirmed) {
+      confirmWrap.classList.add('hidden');
+      feedbackEl.classList.remove('hidden');
+      const isCorrect = confirmed === q.correctKey;
+
+      feedbackEl.className = isCorrect
+        ? 'rounded-xl p-5 border space-y-2 bg-status-success-bg border-status-success/40'
+        : 'rounded-xl p-5 border space-y-2 bg-status-error-bg border-status-error/40';
+
+      feedbackTitle.className = isCorrect
+        ? 'flex items-center gap-2 font-display font-bold text-base text-status-success'
+        : 'flex items-center gap-2 font-display font-bold text-base text-status-error';
+
+      feedbackTitle.textContent = isCorrect
+        ? `✓ Jawaban Benar (+${q.points} poin)`
+        : `✕ Jawaban Kurang Tepat (Kunci: ${q.correctKey})`;
+
+      feedbackExplanation.textContent = q.explanation;
+      if (animate) animateElement(feedbackEl);
+    } else {
+      confirmWrap.classList.remove('hidden');
+      feedbackEl.classList.add('hidden');
+      btnConfirm.disabled = !selected;
+    }
+
+    btnPrev.disabled = currentIndex === 0;
+    const isLast = currentIndex === total - 1;
+    btnNext.textContent = isLast ? 'Lihat Hasil Akhir' : 'Selanjutnya';
+    btnNext.disabled = !confirmed;
+
+    renderNavDots();
+    if (animate) animateElement(questionCard);
+  }
+
+  function showResults() {
+    const summary = calculateQuizResult(quizQuestions, confirmedAnswers);
+    activeEl.classList.add('hidden');
+    resultEl.classList.remove('hidden');
+
+    document.getElementById('res-score')!.textContent = String(summary.totalScore);
+    document.getElementById('res-max')!.textContent = String(summary.maxScore);
+    document.getElementById('res-percent')!.textContent = `${summary.percentage}%`;
+    document.getElementById('res-counts')!.textContent = `${summary.correctCount} / ${summary.wrongCount}`;
+
+    const msgEl = document.getElementById('result-message')!;
+    if (summary.percentage >= 80) {
+      msgEl.textContent = 'Sangat baik! Anda telah memahami sebagian besar materi edukasi labioshisis dengan tepat.';
+    } else if (summary.percentage >= 60) {
+      msgEl.textContent = 'Cukup baik! Anda dapat meninjau kembali beberapa materi pembelajaran untuk memperdalam pemahaman.';
+    } else {
+      msgEl.textContent = 'Tetap semangat belajar! Silakan baca kembali materi pembelajaran lalu coba ulangi kuis ini.';
+    }
+
+    // Build review list
+    reviewListEl.innerHTML = '';
+    quizQuestions.forEach((q, idx) => {
+      const userAns = confirmedAnswers[q.id];
+      const isCorrect = userAns === q.correctKey;
+      const item = document.createElement('div');
+      item.className = 'py-5 space-y-2';
+      item.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-warm-gray">Soal ${idx + 1} • Bobot ${q.points} poin</span>
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${isCorrect ? 'bg-status-success-bg text-status-success' : 'bg-status-error-bg text-status-error'}">
+            ${isCorrect ? `Benar (+${q.points})` : `Salah (Kunci: ${q.correctKey})`}
+          </span>
+        </div>
+        <p class="font-display font-bold text-base text-charcoal">${q.question}</p>
+        <p class="text-sm text-charcoal/80">${q.explanation}</p>
+      `;
+      reviewListEl.appendChild(item);
+    });
+
+    animateElement(resultEl);
+  }
+
+  btnStart.addEventListener('click', () => {
+    introEl.classList.add('hidden');
+    activeEl.classList.remove('hidden');
+    renderQuestion(true);
+  });
+
+  btnConfirm.addEventListener('click', () => {
+    const q = quizQuestions[currentIndex];
+    const selected = draftSelections[q.id];
+    if (!selected) return;
+    confirmedAnswers[q.id] = selected;
+    const isCorrect = selected === q.correctKey;
+    if (isCorrect) {
+      streakCount += 1;
+    } else {
+      streakCount = 0;
+    }
+    playFeedbackSound(isCorrect);
+    updateLiveStats();
+    renderQuestion(true);
+  });
+
+  btnPrev.addEventListener('click', () => {
+    if (currentIndex > 0) {
+      currentIndex -= 1;
+      renderQuestion(true);
+    }
+  });
+
+  btnNext.addEventListener('click', () => {
+    if (currentIndex < quizQuestions.length - 1) {
+      currentIndex += 1;
+      renderQuestion(true);
+    } else {
+      showResults();
+    }
+  });
+
+  btnReset.addEventListener('click', () => {
+    currentIndex = 0;
+    streakCount = 0;
+    draftSelections = {};
+    confirmedAnswers = {};
+    updateLiveStats();
+    resultEl.classList.add('hidden');
+    introEl.classList.remove('hidden');
+  });
+
+  // Keyboard shortcuts for active quiz
+  document.addEventListener('keydown', (e) => {
+    if (activeEl.classList.contains('hidden')) return;
+    const q = quizQuestions[currentIndex];
+    const confirmed = confirmedAnswers[q.id];
+
+    const keyMap: Record<string, OptionKey> = {
+      '1': 'A', 'a': 'A', 'A': 'A',
+      '2': 'B', 'b': 'B', 'B': 'B',
+      '3': 'C', 'c': 'C', 'C': 'C',
+      '4': 'D', 'd': 'D', 'D': 'D',
+    };
+
+    if (!confirmed && keyMap[e.key]) {
+      draftSelections[q.id] = keyMap[e.key];
+      renderQuestion(false);
+    } else if (e.key === 'Enter') {
+      if (!confirmed && draftSelections[q.id]) {
+        btnConfirm.click();
+      } else if (confirmed) {
+        btnNext.click();
+      }
+    }
+  });
+</script>

@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/navigation/Breadcrumb.astro';
+import ValidationBadge from '../components/education/ValidationBadge.astro';
+import { references } from '../data/references';
+---
+
+<BaseLayout
+  title="Referensi Ilmiah"
+  description="Daftar sumber referensi ilmiah dan dokumen pendukung materi edukasi labioshisis."
+>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+    <Breadcrumb items={[{ label: 'Beranda', href: '/' }, { label: 'Referensi' }]} />
+
+    <div class="space-y-4 pb-10 border-b border-warm-border">
+      <span class="text-xs font-semibold uppercase tracking-widest text-warm-gray">
+        Bibliografi &amp; Sumber
+      </span>
+      <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-charcoal leading-tight">
+        Referensi &amp; Sumber Materi
+      </h1>
+      <p class="text-base sm:text-lg text-charcoal/80 leading-relaxed max-w-2xl">
+        Daftar sumber bacaan dan pedoman yang digunakan sebagai dasar penyusunan materi edukasi pada website ini.
+      </p>
+      <ValidationBadge note="Daftar referensi ilmiah final akan diperbarui sesuai sumber resmi yang diserahkan dan disetujui oleh client/peneliti." />
+    </div>
+
+    <!-- Editorial Bibliography List -->
+    <div class="divide-y divide-warm-border border-b border-warm-border">
+      {references.map((ref) => (
+        <article class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-4 items-baseline">
+          <div class="sm:col-span-3 flex items-center gap-2 sm:flex-col sm:items-start">
+            <span class="text-xs font-bold text-charcoal">{ref.id} • {ref.year}</span>
+            <span class:list={[
+              'text-[11px] font-semibold px-2 py-0.5 rounded-full',
+              ref.status === 'Tervalidasi'
+                ? 'bg-status-success-bg text-status-success'
+                : 'bg-status-warning-bg text-status-warning',
+            ]}>
+              {ref.status}
+            </span>
+          </div>
+
+          <div class="sm:col-span-9 space-y-1.5">
+            <h2 class="font-display font-bold text-lg text-charcoal leading-snug">
+              {ref.title}
+            </h2>
+            <p class="text-sm text-charcoal/80">
+              {ref.authorOrInstitution}
+            </p>
+            <p class="text-xs text-warm-gray">
+              {ref.sourceName}
+            </p>
+            {ref.url && (
+              <a
+                href={ref.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-sm font-semibold text-charcoal px-3 py-1.5 -ml-3 rounded-full hover:bg-creme-lighter transition-colors pt-1"
+              >
+                <span>Buka Tautan Sumber</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                </svg>
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

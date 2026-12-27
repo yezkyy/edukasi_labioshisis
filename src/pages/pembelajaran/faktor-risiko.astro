@@ -1,0 +1,102 @@
+---
+import MaterialLayout from '../../layouts/MaterialLayout.astro';
+import InteractiveInfographic from '../../components/infographic/InteractiveInfographic.astro';
+import VideoPlayer from '../../components/education/VideoPlayer.astro';
+import FlipCard from '../../components/education/FlipCard.astro';
+import type { InfographicItem } from '../../components/infographic/InteractiveInfographic.astro';
+
+const riskItems: InfographicItem[] = [
+  {
+    id: 'nutrisi',
+    shortTag: 'Faktor Nutrisi',
+    label: 'Kekurangan Zat Gizi Penting',
+    title: 'Asupan Gizi Ibu Sebelum & Selama Hamil',
+    description: 'Kekurangan zat gizi tertentu, seperti asam folat dan mikronutrien lainnya, sering dikaitkan dalam literatur kesehatan sebagai salah satu faktor yang perlu diperhatikan pada masa awal kehamilan.',
+    keyPoint: 'Faktor risiko bukan berarti penyebab pasti, namun pemenuhan gizi seimbang sangat dianjurkan.',
+  },
+  {
+    id: 'paparan',
+    shortTag: 'Faktor Lingkungan',
+    label: 'Asap Rokok, Alkohol & Bahan Kimia',
+    title: 'Lingkungan Sekitar & Kebiasaan Ibu',
+    description: 'Kebiasaan merokok (aktif maupun pasif), konsumsi alkohol, serta paparan bahan kimia industri seperti pabrik, pembuatan cat, dan pengrajin kayu selama kehamilan dapat meningkatkan risiko kelainan kongenital.',
+    keyPoint: 'Dukungan keluarga untuk menciptakan rumah bebas asap rokok sangat membantu kesehatan ibu dan janin.',
+  },
+  {
+    id: 'genetik',
+    shortTag: 'Faktor Riwayat',
+    label: 'Riwayat Keluarga (Genetik)',
+    title: 'Faktor Keturunan',
+    description: 'Adanya riwayat celah bibir dalam keluarga dapat meningkatkan kemungkinan kondisi serupa, meskipun tidak selalu terjadi pada setiap kehamilan.',
+    keyPoint: 'Konsultasi dengan tenaga kesehatan sebelum merencanakan kehamilan dapat membantu persiapan yang lebih baik.',
+  },
+  {
+    id: 'kesehatan-ibu',
+    shortTag: 'Obat & Kesehatan',
+    label: 'Obat Tanpa Resep & Kondisi Ibu',
+    title: 'Penggunaan Obat & Pemantauan Kesehatan',
+    description: 'Penggunaan obat-obatan di luar suplemen kehamilan tanpa resep dokter (seperti fenitoin/antikonvulsan, ondansetron/antiemetik pada trimester pertama, kortikosteroid, derivat asam retinoat, maupun ramuan tradisional), serta obesitas dan diabetes berkontribusi terhadap peningkatan risiko.',
+    keyPoint: 'Selalu konsultasikan penggunaan obat atau suplemen kepada bidan atau dokter.',
+  },
+];
+---
+
+<MaterialLayout
+  slug="faktor-risiko"
+  title="Faktor Risiko Labioshisis"
+  description="Mengenali berbagai faktor yang dapat meningkatkan risiko labioshisis secara objektif dan tanpa menyalahkan keluarga."
+>
+  <section class="space-y-4">
+    <h2 class="font-display font-bold text-2xl text-charcoal">Memahami Arti Faktor Risiko</h2>
+    <p>
+      Faktor risiko adalah hal-hal yang dapat meningkatkan kemungkinan terjadinya suatu kondisi, tetapi <strong>bukan berarti penyebab pasti</strong> pada setiap individu. Sering kali labioshisis dipengaruhi oleh kombinasi beberapa faktor sekaligus.
+    </p>
+  </section>
+
+  <InteractiveInfographic
+    title="Eksplorasi Faktor Risiko"
+    subtitle="Ketuk setiap kategori faktor risiko untuk melihat penjelasan lengkapnya."
+    items={riskItems}
+  />
+
+  <!-- Flip Cards -->
+  <section class="space-y-4">
+    <div>
+      <span class="text-xs font-semibold uppercase tracking-widest text-warm-gray">Kartu Edukasi Interaktif</span>
+      <h2 class="font-display font-bold text-2xl text-charcoal mt-1">Pahami Lewat Flip Card</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <FlipCard
+        frontTag="Prinsip Risiko"
+        frontTitle="Apakah faktor risiko berarti penyebab pasti?"
+        backText="Tidak. Faktor risiko hanya menunjukkan hal-hal yang dapat meningkatkan kemungkinan terjadinya suatu kondisi, bukan kepastian pada setiap individu."
+        backHighlight="Sering kali dipengaruhi oleh kombinasi beberapa faktor."
+      />
+      <FlipCard
+        frontTag="Pencegahan"
+        frontTitle="Apa yang bisa dilakukan keluarga?"
+        backText="Keluarga dapat mendukung pemenuhan gizi seimbang, menjaga rumah bebas asap rokok, dan rutin memeriksakan kehamilan ke tenaga kesehatan."
+        backHighlight="Dukungan lingkungan sangat membantu kesehatan ibu dan janin."
+      />
+    </div>
+  </section>
+
+  <section class="space-y-4">
+    <h2 class="font-display font-bold text-2xl text-charcoal">Video Edukasi Faktor Risiko</h2>
+    <VideoPlayer
+      category="Video Faktor Risiko"
+      title="Mengenal Faktor Risiko Labioshisis"
+      description="Video berdurasi 2–3 menit yang merangkum faktor risiko labioshisis untuk kader Posyandu dan masyarakat."
+      duration="± 2–3 menit"
+    />
+  </section>
+
+  <section class="rounded-2xl bg-warm-beige border border-warm-border p-6 space-y-3">
+    <h2 class="font-display font-bold text-xl text-charcoal">Ringkasan Materi</h2>
+    <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base">
+      <li>Faktor risiko meliputi aspek nutrisi, paparan lingkungan, riwayat keluarga, dan kondisi kesehatan ibu.</li>
+      <li>Memiliki faktor risiko tidak berarti pasti mengalami labioshisis.</li>
+      <li>Kader perlu menyampaikan informasi ini dengan nada mendukung, bukan menyalahkan.</li>
+    </ul>
+  </section>
+</MaterialLayout>

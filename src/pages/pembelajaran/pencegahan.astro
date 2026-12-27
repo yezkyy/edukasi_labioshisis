@@ -1,0 +1,56 @@
+---
+import MaterialLayout from '../../layouts/MaterialLayout.astro';
+import FlipCard from '../../components/education/FlipCard.astro';
+---
+
+<MaterialLayout
+  slug="pencegahan"
+  title="Upaya Pencegahan"
+  description="Langkah-langkah menjaga kesehatan yang dapat dilakukan untuk membantu menurunkan risiko labioshisis."
+>
+  <section class="space-y-4">
+    <h2 class="font-display font-bold text-2xl text-charcoal">Mengapa Upaya Pencegahan Penting?</h2>
+    <p>
+      Meskipun tidak semua kasus dapat dicegah sepenuhnya karena adanya faktor genetik dan kondisi yang kompleks, menjaga kesehatan sebelum dan selama kehamilan berperan penting dalam mendukung tumbuh kembang janin yang optimal serta menurunkan risiko gangguan bawaan.
+    </p>
+  </section>
+
+  <section class="space-y-4">
+    <h2 class="font-display font-bold text-2xl text-charcoal">Langkah-Langkah Pencegahan Utama</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <FlipCard
+        frontTag="Nutrisi"
+        frontTitle="Pemenuhan Gizi & Asam Folat"
+        backText="Mengonsumsi asam folat minimal 400 mikrogram per hari bagi wanita usia subur serta makanan bergizi seimbang (ikan, buah, sayur) membantu pembentukan sistem saraf dan perkembangan janin."
+        backHighlight="Konsultasikan dosis suplemen dengan bidan atau dokter."
+      />
+      <FlipCard
+        frontTag="Lingkungan"
+        frontTitle="Menghindari Asap Rokok"
+        backText="Menjauhi rokok dan paparan asap rokok di lingkungan rumah membantu melindungi ibu hamil dan janin dari zat berbahaya."
+        backHighlight="Ajak anggota keluarga mendukung lingkungan rumah bebas asap rokok."
+      />
+      <FlipCard
+        frontTag="Pemeriksaan"
+        frontTitle="Pemeriksaan Kehamilan Rutin (ANC)"
+        backText="Melakukan pemeriksaan kehamilan secara teratur di Posyandu, Puskesmas, atau fasilitas kesehatan membantu memantau kondisi ibu dan janin."
+        backHighlight="Deteksi dini memudahkan pendampingan kesehatan."
+      />
+      <FlipCard
+        frontTag="Keamanan Obat"
+        frontTitle="Tidak Mengonsumsi Obat Sembarangan"
+        backText="Hindari mengonsumsi obat bebas atau jamu yang belum jelas keamanannya selama hamil tanpa berkonsultasi dengan tenaga kesehatan."
+        backHighlight="Selalu tanyakan kepada dokter atau bidan sebelum minum obat."
+      />
+    </div>
+  </section>
+
+  <section class="rounded-2xl bg-warm-beige border border-warm-border p-6 space-y-3">
+    <h2 class="font-display font-bold text-xl text-charcoal">Ringkasan Materi</h2>
+    <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base">
+      <li>Upaya pencegahan berfokus pada gizi seimbang, lingkungan sehat, dan pemeriksaan rutin.</li>
+      <li>Dukungan keluarga sangat penting dalam menjaga kesehatan ibu hamil.</li>
+      <li>Selalu rujuk ibu hamil ke tenaga kesehatan untuk saran medis yang spesifik.</li>
+    </ul>
+  </section>
+</MaterialLayout>

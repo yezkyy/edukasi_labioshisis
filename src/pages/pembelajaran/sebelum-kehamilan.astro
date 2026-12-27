@@ -1,0 +1,70 @@
+---
+import MaterialLayout from '../../layouts/MaterialLayout.astro';
+import FlipCard from '../../components/education/FlipCard.astro';
+---
+
+<MaterialLayout
+  slug="sebelum-kehamilan"
+  title="Kesehatan Sebelum Kehamilan"
+  description="Persiapan kesehatan calon ibu dan keluarga sebelum merencanakan kehamilan."
+>
+  <section class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
+    <div class="md:col-span-4 space-y-2">
+      <span class="text-xs font-semibold uppercase tracking-widest text-warm-gray">Masa Prakonsepsi</span>
+      <h2 class="font-display font-bold text-2xl text-charcoal leading-snug">
+        Mengapa Persiapan Sebelum Hamil Penting?
+      </h2>
+    </div>
+    <div class="md:col-span-8 text-charcoal/85 leading-relaxed">
+      <p>
+        Pembentukan bibir dan organ vital janin terjadi pada minggu-minggu pertama kehamilan, bahkan sering kali sebelum ibu menyadari bahwa dirinya sedang hamil. Oleh karena itu, menjaga kesehatan sejak masa prakonsepsi (sebelum kehamilan) sangat dianjurkan.
+      </p>
+    </div>
+  </section>
+
+  <!-- Flip Cards -->
+  <section class="rounded-2xl bg-creme-lighter border border-creme-dark/40 p-6 sm:p-8 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-widest text-warm-gray">Kartu Edukasi Interaktif</span>
+        <h2 class="font-display font-bold text-2xl text-charcoal mt-1">4 Persiapan Utama Sebelum Kehamilan</h2>
+      </div>
+      <p class="text-xs font-medium text-warm-gray">Ketuk atau klik setiap kartu untuk membalik</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <FlipCard
+        frontTag="01 • Pemeriksaan"
+        frontTitle="Pemeriksaan Kesehatan Prakonsepsi"
+        backText="Calon ibu dapat berkonsultasi dengan tenaga kesehatan untuk memeriksa kondisi kesehatan umum, status gizi, serta riwayat kesehatan keluarga."
+        backHighlight="Deteksi dini membantu persiapan kehamilan yang lebih aman."
+      />
+      <FlipCard
+        frontTag="02 • Nutrisi"
+        frontTitle="Perbaikan Status Gizi & Asam Folat"
+        backText="Mengonsumsi makanan bergizi seimbang serta memenuhi kebutuhan zat besi dan asam folat sesuai anjuran tenaga kesehatan."
+        backHighlight="Nutrisi yang cukup mendukung pembentukan organ awal janin."
+      />
+      <FlipCard
+        frontTag="03 • Gaya Hidup"
+        frontTitle="Pola Hidup Sehat & Bebas Asap Rokok"
+        backText="Menghindari rokok, paparan asap rokok di rumah, dan minuman beralkohol sejak sebelum merencanakan kehamilan."
+        backHighlight="Lingkungan rumah yang sehat melindungi calon ibu."
+      />
+      <FlipCard
+        frontTag="04 • Keluarga"
+        frontTitle="Kesiapan & Dukungan Keluarga"
+        backText="Melibatkan pasangan dan keluarga dalam mendukung kesiapan fisik, mental, serta lingkungan yang nyaman bagi calon ibu."
+        backHighlight="Dukungan pasangan sangat berarti sejak masa perencanaan."
+      />
+    </div>
+  </section>
+
+  <section class="rounded-2xl bg-warm-beige border border-warm-border p-6 space-y-3">
+    <h2 class="font-display font-bold text-xl text-charcoal">Ringkasan Materi</h2>
+    <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base">
+      <li>Persiapan kesehatan sebelum hamil membantu mendukung awal kehamilan yang sehat.</li>
+      <li>Konsultasi prakonsepsi dianjurkan terutama bila ada riwayat kondisi tertentu di keluarga.</li>
+    </ul>
+  </section>
+</MaterialLayout>

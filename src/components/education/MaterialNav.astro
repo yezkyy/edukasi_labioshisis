@@ -1,0 +1,90 @@
+---
+import type { MaterialTopic } from '../../data/materials';
+
+interface Props {
+  prev: MaterialTopic | null;
+  next: MaterialTopic | null;
+}
+
+const { prev, next } = Astro.props;
+---
+
+<div class="mt-14 pt-8 border-t border-warm-border space-y-8">
+  <!-- Prev / Next Navigation -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    {prev ? (
+      <a
+        href={prev.href}
+        class="group flex items-center gap-4 p-5 rounded-2xl bg-warm-beige/70 border border-warm-border hover:border-charcoal/30 hover:bg-creme-lighter transition-all"
+      >
+        <div class="w-10 h-10 rounded-xl bg-warm-white border border-warm-border flex items-center justify-center text-charcoal shrink-0 group-hover:-translate-x-0.5 transition-transform">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <span class="block text-xs font-medium text-warm-gray">Materi Sebelumnya</span>
+          <span class="block font-display font-bold text-charcoal truncate">{prev.number}. {prev.title}</span>
+        </div>
+      </a>
+    ) : (
+      <div class="hidden sm:block" />
+    )}
+
+    {next ? (
+      <a
+        href={next.href}
+        class="group flex items-center justify-between gap-4 p-5 rounded-2xl bg-warm-beige/70 border border-warm-border hover:border-charcoal/30 hover:bg-creme-lighter transition-all text-right sm:text-left"
+      >
+        <div class="min-w-0 sm:order-1">
+          <span class="block text-xs font-medium text-warm-gray">Materi Berikutnya</span>
+          <span class="block font-display font-bold text-charcoal truncate">{next.number}. {next.title}</span>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-charcoal text-creme flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform sm:order-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6"/>
+          </svg>
+        </div>
+      </a>
+    ) : (
+      <a
+        href="/kuis/"
+        class="group flex items-center justify-between gap-4 p-5 rounded-2xl bg-charcoal text-creme hover:bg-charcoal-light transition-all"
+      >
+        <div class="min-w-0">
+          <span class="block text-xs font-medium text-creme/80">Selesai Belajar?</span>
+          <span class="block font-display font-bold text-creme truncate">Lanjut ke Kuis Interaktif</span>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-creme text-charcoal flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6"/>
+          </svg>
+        </div>
+      </a>
+    )}
+  </div>
+
+  <!-- Bottom CTA Banner -->
+  <div class="rounded-2xl bg-creme-light border border-creme-dark/40 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <div>
+      <h3 class="font-display font-bold text-lg text-charcoal">Uji Pemahaman Anda</h3>
+      <p class="text-sm text-charcoal/80 mt-1">
+        Setelah mempelajari materi, Anda dapat mencoba kuis interaktif atau melihat daftar materi lainnya.
+      </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3 shrink-0">
+      <a
+        href="/pembelajaran/"
+        class="px-4 py-2.5 rounded-xl border border-charcoal/25 text-charcoal text-sm font-semibold hover:bg-warm-white transition-colors"
+      >
+        Semua Materi
+      </a>
+      <a
+        href="/kuis/"
+        class="px-5 py-2.5 rounded-xl bg-charcoal text-creme text-sm font-semibold hover:bg-charcoal-light transition-colors"
+      >
+        Mulai Kuis
+      </a>
+    </div>
+  </div>
+</div>

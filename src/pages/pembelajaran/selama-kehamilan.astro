@@ -1,0 +1,70 @@
+---
+import MaterialLayout from '../../layouts/MaterialLayout.astro';
+import FlipCard from '../../components/education/FlipCard.astro';
+---
+
+<MaterialLayout
+  slug="selama-kehamilan"
+  title="Kesehatan Selama Kehamilan"
+  description="Perawatan diri, pemenuhan nutrisi, dan pemeriksaan rutin selama masa kehamilan."
+>
+  <section class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
+    <div class="md:col-span-4 space-y-2">
+      <span class="text-xs font-semibold uppercase tracking-widest text-warm-gray">Masa Kehamilan</span>
+      <h2 class="font-display font-bold text-2xl text-charcoal leading-snug">
+        Menjaga Kesehatan Ibu dan Janin
+      </h2>
+    </div>
+    <div class="md:col-span-8 text-charcoal/85 leading-relaxed">
+      <p>
+        Selama masa kehamilan, kebutuhan gizi dan perhatian terhadap kesehatan ibu meningkat. Kader Posyandu berperan penting mengingatkan ibu hamil untuk rutin memeriksakan kehamilan serta menjaga pola hidup sehat.
+      </p>
+    </div>
+  </section>
+
+  <!-- Flip Cards -->
+  <section class="rounded-2xl bg-creme-lighter border border-creme-dark/40 p-6 sm:p-8 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-widest text-warm-gray">Kartu Edukasi Interaktif</span>
+        <h2 class="font-display font-bold text-2xl text-charcoal mt-1">Anjuran Utama Selama Kehamilan</h2>
+      </div>
+      <p class="text-xs font-medium text-warm-gray">Ketuk atau klik setiap kartu untuk membalik</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <FlipCard
+        frontTag="01 • Pemeriksaan"
+        frontTitle="Pemeriksaan Kehamilan Teratur (ANC)"
+        backText="Lakukan pemeriksaan kehamilan secara rutin di Posyandu, Puskesmas, atau fasilitas kesehatan sesuai jadwal yang dianjurkan bidan atau dokter."
+        backHighlight="Pemantauan rutin membantu mendeteksi kebutuhan kesehatan ibu lebih awal."
+      />
+      <FlipCard
+        frontTag="02 • Nutrisi"
+        frontTitle="Gizi Seimbang & Suplemen"
+        backText="Konsumsi makanan beragam (karbohidrat, protein, sayur, buah) dan minum tablet tambah darah atau suplemen kehamilan sesuai petunjuk tenaga kesehatan."
+        backHighlight="Asupan gizi yang baik mendukung tumbuh kembang janin."
+      />
+      <FlipCard
+        frontTag="03 • Keamanan Obat"
+        frontTitle="Hindari Obat Tanpa Resep"
+        backText="Selalu konsultasikan kepada dokter atau bidan sebelum mengonsumsi obat bebas, suplemen tambahan, atau jamu selama masa kehamilan."
+        backHighlight="Tidak semua obat aman dikonsumsi saat hamil."
+      />
+      <FlipCard
+        frontTag="04 • Lingkungan"
+        frontTitle="Rumah Bebas Asap Rokok"
+        backText="Jauhi asap rokok dan bahan kimia berbahaya di sekitar ibu hamil. Ajak anggota keluarga untuk tidak merokok di dalam rumah."
+        backHighlight="Lingkungan bersih melindungi kesehatan ibu dan janin."
+      />
+    </div>
+  </section>
+
+  <section class="rounded-2xl bg-warm-beige border border-warm-border p-6 space-y-3">
+    <h2 class="font-display font-bold text-xl text-charcoal">Ringkasan Materi</h2>
+    <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base">
+      <li>Pemeriksaan rutin membantu memantau kesehatan ibu dan perkembangan janin.</li>
+      <li>Nutrisi yang cukup dan lingkungan bebas asap rokok mendukung kehamilan yang sehat.</li>
+    </ul>
+  </section>
+</MaterialLayout>
